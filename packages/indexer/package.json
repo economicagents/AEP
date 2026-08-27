@@ -34,7 +34,7 @@
   "dependencies": {
     "@economicagents/sdk": "workspace:*",
     "@economicagents/viem-rpc": "workspace:*",
-    "commander": "^12.1.0",
+    "commander": "^15.0.0",
     "pg": "^8.13.1",
     "viem": "^2.47.5"
   },
