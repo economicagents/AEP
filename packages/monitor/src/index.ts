@@ -5,7 +5,7 @@
 import { join } from "path";
 import { homedir } from "os";
 import { createPublicClient, parseAbiItem } from "viem";
-import { transportFromRpcUrl } from "@economicagents/viem-rpc";
+import { getLogsInRange, transportFromRpcUrl } from "@economicagents/viem-rpc";
 import { base, baseSepolia } from "viem/chains";
 import type { Address } from "viem";
 import { getLastBlock, setLastBlock, closeDatabase } from "./store.js";
@@ -48,7 +48,7 @@ export async function runMonitor(config: MonitorConfig): Promise<void> {
       if (from <= toBlock) {
         for (let start = from; start <= toBlock; start += CHUNK_SIZE) {
           const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-          const logs = await client.getLogs({
+          const logs = await getLogsInRange((range) => client.getLogs(range), {
             address: config.accounts,
             event: parseAbiItem("event Frozen(bool frozen)"),
             fromBlock: start,
@@ -80,7 +80,7 @@ export async function runMonitor(config: MonitorConfig): Promise<void> {
       if (from <= toBlock) {
         for (let start = from; start <= toBlock; start += CHUNK_SIZE) {
           const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-          const logs = await client.getLogs({
+          const logs = await getLogsInRange((range) => client.getLogs(range), {
             address: config.accounts,
             event: parseAbiItem("event PolicyRecordSpendFailed(address indexed module)"),
             fromBlock: start,
@@ -112,7 +112,7 @@ export async function runMonitor(config: MonitorConfig): Promise<void> {
       if (from <= toBlock) {
         for (let start = from; start <= toBlock; start += CHUNK_SIZE) {
           const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-          const logs = await client.getLogs({
+          const logs = await getLogsInRange((range) => client.getLogs(range), {
             address: config.facilities as Address[],
             event: parseAbiItem("event Frozen(bool frozen)"),
             fromBlock: start,
@@ -144,7 +144,7 @@ export async function runMonitor(config: MonitorConfig): Promise<void> {
       if (from <= toBlock) {
         for (let start = from; start <= toBlock; start += CHUNK_SIZE) {
           const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-          const logs = await client.getLogs({
+          const logs = await getLogsInRange((range) => client.getLogs(range), {
             address: config.facilities as Address[],
             event: parseAbiItem("event DefaultDeclared(address indexed borrower)"),
             fromBlock: start,
@@ -176,7 +176,7 @@ export async function runMonitor(config: MonitorConfig): Promise<void> {
       if (from <= toBlock) {
         for (let start = from; start <= toBlock; start += CHUNK_SIZE) {
           const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-          const logs = await client.getLogs({
+          const logs = await getLogsInRange((range) => client.getLogs(range), {
             address: config.slas as Address[],
             event: parseAbiItem(
               "event BreachDeclared(address indexed consumer, bytes32 indexed requestHash, uint256 amount)"
@@ -217,7 +217,7 @@ export async function runMonitor(config: MonitorConfig): Promise<void> {
       if (from <= toBlock) {
         for (let start = from; start <= toBlock; start += CHUNK_SIZE) {
           const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-          const logs = await client.getLogs({
+          const logs = await getLogsInRange((range) => client.getLogs(range), {
             address: config.entryPointAddress,
             event: parseAbiItem(
               "event UserOperationRevertReason(bytes32 indexed userOpHash, address indexed sender, uint256 nonce, bytes revertReason)"

@@ -11,7 +11,7 @@
     "build": "pnpm -r run build",
     "test": "pnpm run test:contracts && pnpm run test:packages",
     "test:contracts": "cd contracts && forge test -vvv",
-    "test:packages": "pnpm -r run test",
+    "test:packages": "pnpm -r --if-present run test",
     "test:smoke": "pnpm --filter @economicagents/smoke-tests run test",
     "validate:testnet": "pnpm --filter @economicagents/smoke-tests run validate",
     "dev:web": "pnpm --filter @economicagents/web dev",

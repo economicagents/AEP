@@ -21,8 +21,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "start": "node dist/index.js",
-    "test": "echo 'No tests'"
+    "start": "node dist/index.js"
   },
   "dependencies": {
     "@economicagents/graph": "workspace:*",

@@ -3,7 +3,7 @@
  */
 
 import { createPublicClient, parseAbiItem } from "viem";
-import { transportFromRpcUrl } from "@economicagents/viem-rpc";
+import { getLogsInRange, transportFromRpcUrl } from "@economicagents/viem-rpc";
 import { base, baseSepolia } from "viem/chains";
 import type { Address } from "viem";
 import {
@@ -55,7 +55,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
   if (accountFrom <= toBlock) {
     for (let start = accountFrom; start <= toBlock; start += CHUNK_SIZE) {
       const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-      const logs = await client.getLogs({
+      const logs = await getLogsInRange((range) => client.getLogs(range), {
         address: config.aepAccountFactoryAddress,
         event: parseAbiItem(
           "event AccountDeployed(address indexed account, address indexed owner, bytes32 indexed salt)"
@@ -87,7 +87,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
     if (cfFrom <= toBlock) {
       for (let start = cfFrom; start <= toBlock; start += CHUNK_SIZE) {
         const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-        const logs = await client.getLogs({
+        const logs = await getLogsInRange((range) => client.getLogs(range), {
           address: config.creditFacilityFactoryAddress!,
           event: parseAbiItem(
             "event FacilityCreated(address indexed facility, address indexed lender, address indexed borrower)"
@@ -120,7 +120,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
     if (escFrom <= toBlock) {
       for (let start = escFrom; start <= toBlock; start += CHUNK_SIZE) {
         const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-        const logs = await client.getLogs({
+        const logs = await getLogsInRange((range) => client.getLogs(range), {
           address: config.escrowFactoryAddress!,
           event: parseAbiItem(
             "event EscrowCreated(address indexed escrow, address indexed consumer, address indexed provider)"
@@ -153,7 +153,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
     if (splitFrom <= toBlock) {
       for (let start = splitFrom; start <= toBlock; start += CHUNK_SIZE) {
         const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-        const logs = await client.getLogs({
+        const logs = await getLogsInRange((range) => client.getLogs(range), {
           address: config.revenueSplitterFactoryAddress!,
           event: parseAbiItem(
             "event SplitterCreated(address indexed splitter, address indexed token)"
@@ -184,7 +184,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
     if (slaFrom <= toBlock) {
       for (let start = slaFrom; start <= toBlock; start += CHUNK_SIZE) {
         const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-        const logs = await client.getLogs({
+        const logs = await getLogsInRange((range) => client.getLogs(range), {
           address: config.slaFactoryAddress!,
           event: parseAbiItem(
             "event SLACreated(address indexed sla, address indexed provider, address indexed consumer)"
@@ -216,7 +216,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
   if (epFrom <= toBlock) {
     for (let start = epFrom; start <= toBlock; start += CHUNK_SIZE) {
       const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-      const logs = await client.getLogs({
+      const logs = await getLogsInRange((range) => client.getLogs(range), {
         address: config.entryPointAddress,
         event: parseAbiItem(
           "event UserOperationEvent(bytes32 indexed userOpHash, address indexed sender, address indexed paymaster, uint256 nonce, bool success, uint256 actualGasCost, uint256 actualGasUsed)"
@@ -256,7 +256,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
     const accounts = new Set(getAccountAddresses(db).map((a) => a.toLowerCase()));
     for (let start = usdcFrom; start <= toBlock; start += CHUNK_SIZE) {
       const end = start + CHUNK_SIZE > toBlock ? toBlock : start + CHUNK_SIZE;
-      const logs = await client.getLogs({
+      const logs = await getLogsInRange((range) => client.getLogs(range), {
         address: config.usdcAddress,
         event: parseAbiItem(
           "event Transfer(address indexed from, address indexed to, uint256 value)"
@@ -304,7 +304,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
         for (let i = 0; i < facilities.length; i += ADDRESS_BATCH_SIZE) {
           const batch = facilities.slice(i, i + ADDRESS_BATCH_SIZE) as Address[];
           const [d, r] = await Promise.all([
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem(
                 "event Drawn(address indexed borrower, uint256 amount)"
@@ -312,7 +312,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
               fromBlock: start,
               toBlock: end,
             }),
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem(
                 "event Repaid(address indexed borrower, uint256 amount)"
@@ -387,7 +387,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
         for (let i = 0; i < escrows.length; i += ADDRESS_BATCH_SIZE) {
           const batch = escrows.slice(i, i + ADDRESS_BATCH_SIZE) as Address[];
           const [f, r] = await Promise.all([
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem(
                 "event Funded(address indexed consumer, uint256 amount)"
@@ -395,7 +395,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
               fromBlock: start,
               toBlock: end,
             }),
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem(
                 "event Released(address indexed provider, uint256 amount)"
@@ -467,7 +467,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
         let splitterLogs: Awaited<ReturnType<typeof client.getLogs>> = [];
         for (let i = 0; i < splitters.length; i += ADDRESS_BATCH_SIZE) {
           const batch = splitters.slice(i, i + ADDRESS_BATCH_SIZE) as Address[];
-          const batchLogs = await client.getLogs({
+          const batchLogs = await getLogsInRange((range) => client.getLogs(range), {
             address: batch,
             event: parseAbiItem(
               "event Distributed(address indexed token, uint256 totalAmount)"
@@ -515,13 +515,13 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
         for (let i = 0; i < slas.length; i += ADDRESS_BATCH_SIZE) {
           const batch = slas.slice(i, i + ADDRESS_BATCH_SIZE) as Address[];
           const [s, b, u] = await Promise.all([
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem("event Staked(address indexed provider, uint256 amount)"),
               fromBlock: start,
               toBlock: end,
             }),
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem(
                 "event BreachDeclared(address indexed consumer, bytes32 indexed requestHash, uint256 amount)"
@@ -529,7 +529,7 @@ export async function syncGraph(config: GraphConfig): Promise<SyncResult> {
               fromBlock: start,
               toBlock: end,
             }),
-            client.getLogs({
+            getLogsInRange((range) => client.getLogs(range), {
               address: batch,
               event: parseAbiItem("event Unstaked(address indexed provider, uint256 amount)"),
               fromBlock: start,
