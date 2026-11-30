@@ -33,7 +33,7 @@ export function ForDevelopersSection() {
       <LandingContentNarrow>
         <LandingSectionHeader
           title="For developers"
-          lead="The protocol is open source. The SDK, CLI, and all MCP tools are free. Self-host if you want; the managed API is optional and has a larger provider index and faster resolution."
+          lead="The protocol is open source. The SDK, CLI, and all MCP tools are free. Run the REST API yourself from this repository when you want intent resolution and analytics."
         />
 
         <div className="landing-install-snippet">

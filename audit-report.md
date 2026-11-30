@@ -1,8 +1,8 @@
-# AEP Smart Contract Security Review (AI-assisted)
+# AEP Smart Contract Self-Review (AI-assisted)
 
-This document is an **AI-assisted security review** produced with structured methodology (including static analysis and checklist-driven review). It is **not** a substitute for an independent third-party smart contract audit by a licensed firm. Deployers should treat it as one input alongside their own review, bug bounties, monitoring, and (where appropriate) a formal audit before mainnet or high-value use.
+This document is an **AI-assisted self-review** produced with structured methodology (including static analysis and checklist-driven review). It is **not** a substitute for an independent third-party smart contract audit by a licensed firm. Deployers should treat it as one input alongside their own review, bug bounties, monitoring, and (where appropriate) a formal audit before mainnet or high-value use.
 
-**Reviewer / tooling:** AI Security Audit workflow (smart-contract-audit skill) + Slither 0.10.x (local venv)  
+**Reviewer / tooling:** AI-assisted self-review workflow + Slither 0.10.x (local venv)  
 **Date:** March 8, 2026  
 **Scope:** AEP economic account and economic relationship contracts (`contracts/src/` excluding `interfaces/`, `lib/`, `vendor/`)  
 **Solidity Version:** ^0.8.23  

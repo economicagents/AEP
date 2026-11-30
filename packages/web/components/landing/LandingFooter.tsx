@@ -57,7 +57,7 @@ export function LandingFooter() {
             className="inline-flex items-center justify-center min-h-[44px] sm:min-h-0 min-w-[44px] sm:min-w-0 py-2 sm:py-0 px-2 sm:px-0 opacity-50 hover:opacity-100 transition-opacity touch-manipulation [-webkit-tap-highlight-color:transparent]"
             style={{ color: "var(--foreground)" }}
           >
-            Security review
+            Self-review
           </Link>
         </nav>
       </div>

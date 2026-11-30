@@ -4,6 +4,8 @@ The runtime layer for economic agent commerce. AEP turns autonomous agents from 
 
 **Builds on:** ERC-4337 · ERC-8004 · x402
 
+**Status:** Open-source protocol, published as v0.3.0 (August 2026). The contracts, TypeScript SDK, CLI, and MCP tools are on npm and ready to run. You run the stack yourself — there is no hosted service in front of it. Smart contracts received an AI-assisted self-review — not a third-party audit.
+
 **Canonical source:** [`github.com/economicagents/AEP`](https://github.com/economicagents/AEP) — this repository is the full monorepo (contracts, all `packages/*`, docs, CI). If your checkout looks “empty” under `contracts/lib/erc-8004-contracts`, you cloned **without submodules**; see [Clone](#clone) below.
 
 ---
@@ -68,7 +70,7 @@ AEP/
 │   ├── aep-relationships/, aep-monitor/, aep-fleet/, aep-graph/
 │   ├── aep-monetization/, aep-key-management/, aep-formal-verification/
 │   └── README.md
-├── audit-report.md     # AI-assisted security review (post-remediation); not a third-party audit
+├── audit-report.md     # AI-assisted self-review (post-remediation); not a third-party audit
 └── LICENSE
 ```
 
@@ -337,9 +339,9 @@ forge test --match-contract SLAContractTest
 
 ---
 
-## Smart contract security review
+## Smart contract self-review
 
-**Report:** [audit-report.md](audit-report.md) — **AI-assisted** deep review (methodology and limitations in the report). For production or high-value deployments, plan a **human-led third-party audit** in addition to your own review.
+**Report:** [audit-report.md](audit-report.md) — **AI-assisted self-review** (methodology and limitations in the report). For production or high-value deployments, plan a **human-led third-party audit** in addition to your own review.
 
 **Status:** Post-remediation (August 20, 2026). **0 Critical, 0 High, 0 Medium, 0 Low, 0 Informational** for this pass. Findings **H-1**, **M-1–M-3**, and **L-4–L-11** remediated (see [audit-report.md](audit-report.md)). This is an **AI-assisted internal pass**, not a third-party firm audit — plan a human-led audit before high-value mainnet use.
 

@@ -12,7 +12,7 @@ const capabilities = [
   {
     title: "Automatic provider discovery and cost optimization",
     detail:
-      "Tell AEP what your autonomous agent needs — image classification, market data, LLM inference — and it finds the best-priced, highest-reputation provider across all registered services. Agents using AEP usually spend less than those calling APIs directly.",
+      "Tell AEP what your autonomous agent needs — image classification, market data, LLM inference — and it finds the best-priced, highest-reputation provider across all registered services.",
   },
   {
     title: "Persistent economic relationships",
