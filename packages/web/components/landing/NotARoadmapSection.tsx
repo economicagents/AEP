@@ -72,7 +72,7 @@ export function NotARoadmapSection() {
             rel="noopener noreferrer"
             className="btn-landing btn-landing-secondary w-full min-w-0 max-w-full sm:w-auto"
           >
-            Read the security review
+            Read the self-review
           </Link>
         </LandingBtnRow>
       </LandingContentNarrow>

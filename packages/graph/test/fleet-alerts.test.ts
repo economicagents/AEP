@@ -67,9 +67,12 @@ describe("getFleetAlerts", () => {
     insertFacility(db, FACILITY_ADDR, ADDR_A, ADDR_B, 100);
     insertSLA(db, SLA_ADDR, ADDR_A, ADDR_B, 100);
 
-    const result = await getFleetAlerts(tmpDir, "https://sepolia.base.org", [
-      ADDR_A,
-    ]);
+    const result = await getFleetAlerts(
+      tmpDir,
+      "https://sepolia.base.org",
+      [ADDR_A],
+      { fromBlock: 1, toBlock: 100 }
+    );
 
     expect(Array.isArray(result)).toBe(true);
     for (const a of result) {

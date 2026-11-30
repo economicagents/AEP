@@ -9,8 +9,8 @@ import { base, baseSepolia } from "viem/chains";
 import type { Address, Log } from "viem";
 import { getDatabase } from "./store.js";
 
-/** Base public RPCs (e.g. sepolia.base.org) cap eth_getLogs to 2000 blocks. */
-const CHUNK_SIZE = 2000n;
+/** Base public RPCs (e.g. sepolia.base.org) cap eth_getLogs to a 200-block range. */
+const CHUNK_SIZE = 199n;
 const GET_LOGS_MAX_RETRIES = 3;
 const GET_LOGS_RETRY_BASE_MS = 500;
 const DEFAULT_ENTRYPOINT = "0x0000000071727De22E5E9d8BAf0edAc6f37da032" as const;
