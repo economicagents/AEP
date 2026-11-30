@@ -175,7 +175,6 @@ function DocsChatWidgetInner() {
 
   useEffect(() => {
     if (!loading || prefersReducedMotion) return;
-    setLoadingHintIndex(0);
     const id = window.setInterval(() => {
       setLoadingHintIndex((i) => (i + 1) % LOADING_HINTS.length);
     }, 2600);
@@ -188,16 +187,6 @@ function DocsChatWidgetInner() {
       fetchAbortRef.current?.abort();
     };
   }, []);
-
-  useEffect(() => {
-    if (!turnstileSiteKey) {
-      setTurnstileReady(true);
-      return;
-    }
-    if (!open) return;
-    setTurnstileReady(false);
-    turnstileTokenRef.current = null;
-  }, [open, turnstileSiteKey]);
 
   useEffect(() => {
     if (!open || !turnstileSiteKey) return;
@@ -242,6 +231,8 @@ function DocsChatWidgetInner() {
       if (attempt > MAX_MOUNT_ATTEMPTS || cancelled) return;
       requestAnimationFrame(() => {
         if (cancelled) return;
+        setTurnstileReady(false);
+        turnstileTokenRef.current = null;
         const el = container();
         if (!el) {
           tryMount(attempt + 1);
@@ -302,6 +293,7 @@ function DocsChatWidgetInner() {
     setMessages(nextMessages);
     setInput("");
     setLoading(true);
+    setLoadingHintIndex(0);
 
     fetchAbortRef.current?.abort();
     const ac = new AbortController();
