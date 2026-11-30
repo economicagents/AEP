@@ -4,13 +4,11 @@
  */
 
 import { createPublicClient, parseAbiItem, isAddress } from "viem";
-import { transportFromRpcUrl } from "@economicagents/viem-rpc";
+import { getLogsInRange, transportFromRpcUrl } from "@economicagents/viem-rpc";
 import { base, baseSepolia } from "viem/chains";
 import type { Address, Log } from "viem";
 import { getDatabase } from "./store.js";
 
-/** Base public RPCs (e.g. sepolia.base.org) cap eth_getLogs to a 200-block range. */
-const CHUNK_SIZE = 199n;
 const GET_LOGS_MAX_RETRIES = 3;
 const GET_LOGS_RETRY_BASE_MS = 500;
 const DEFAULT_ENTRYPOINT = "0x0000000071727De22E5E9d8BAf0edAc6f37da032" as const;
@@ -130,16 +128,15 @@ export async function getFleetAlerts(
 
   // 3. AEPAccount Frozen
   if (normalized.length > 0) {
-    for (let start = BigInt(fromBlock); start <= toBlock; start += CHUNK_SIZE) {
-      const end =
-        start + CHUNK_SIZE > BigInt(toBlock) ? BigInt(toBlock) : start + CHUNK_SIZE;
-      const logs = await getLogsWithRetry(() =>
-        client.getLogs({
+    {
+      const logs = await getLogsInRange(
+        (range) => getLogsWithRetry(() => client.getLogs(range)),
+        {
           address: normalized as Address[],
           event: parseAbiItem("event Frozen(bool frozen)"),
-          fromBlock: start,
-          toBlock: end,
-        })
+          fromBlock: BigInt(fromBlock),
+          toBlock: BigInt(toBlock),
+        },
       );
       for (const log of logs) {
         const args = (log as { args?: { frozen?: boolean } }).args;
@@ -157,16 +154,15 @@ export async function getFleetAlerts(
 
   // 4. AEPAccount PolicyRecordSpendFailed
   if (normalized.length > 0) {
-    for (let start = BigInt(fromBlock); start <= toBlock; start += CHUNK_SIZE) {
-      const end =
-        start + CHUNK_SIZE > BigInt(toBlock) ? BigInt(toBlock) : start + CHUNK_SIZE;
-      const logs = await getLogsWithRetry(() =>
-        client.getLogs({
+    {
+      const logs = await getLogsInRange(
+        (range) => getLogsWithRetry(() => client.getLogs(range)),
+        {
           address: normalized as Address[],
           event: parseAbiItem("event PolicyRecordSpendFailed(address indexed module)"),
-          fromBlock: start,
-          toBlock: end,
-        })
+          fromBlock: BigInt(fromBlock),
+          toBlock: BigInt(toBlock),
+        },
       );
       for (const log of logs) {
         const args = (log as { args?: { module?: Address } }).args;
@@ -184,16 +180,15 @@ export async function getFleetAlerts(
 
   // 5. CreditFacility Frozen
   if (facilityAddresses.length > 0) {
-    for (let start = BigInt(fromBlock); start <= toBlock; start += CHUNK_SIZE) {
-      const end =
-        start + CHUNK_SIZE > BigInt(toBlock) ? BigInt(toBlock) : start + CHUNK_SIZE;
-      const logs = await getLogsWithRetry(() =>
-        client.getLogs({
+    {
+      const logs = await getLogsInRange(
+        (range) => getLogsWithRetry(() => client.getLogs(range)),
+        {
           address: facilityAddresses as Address[],
           event: parseAbiItem("event Frozen(bool frozen)"),
-          fromBlock: start,
-          toBlock: end,
-        })
+          fromBlock: BigInt(fromBlock),
+          toBlock: BigInt(toBlock),
+        },
       );
       for (const log of logs) {
         const args = (log as { args?: { frozen?: boolean } }).args;
@@ -211,16 +206,15 @@ export async function getFleetAlerts(
 
   // 6. CreditFacility DefaultDeclared
   if (facilityAddresses.length > 0) {
-    for (let start = BigInt(fromBlock); start <= toBlock; start += CHUNK_SIZE) {
-      const end =
-        start + CHUNK_SIZE > BigInt(toBlock) ? BigInt(toBlock) : start + CHUNK_SIZE;
-      const logs = await getLogsWithRetry(() =>
-        client.getLogs({
+    {
+      const logs = await getLogsInRange(
+        (range) => getLogsWithRetry(() => client.getLogs(range)),
+        {
           address: facilityAddresses as Address[],
           event: parseAbiItem("event DefaultDeclared(address indexed borrower)"),
-          fromBlock: start,
-          toBlock: end,
-        })
+          fromBlock: BigInt(fromBlock),
+          toBlock: BigInt(toBlock),
+        },
       );
       for (const log of logs) {
         const args = (log as { args?: { borrower?: Address } }).args;
@@ -238,18 +232,17 @@ export async function getFleetAlerts(
 
   // 7. SLAContract BreachDeclared
   if (slaAddresses.length > 0) {
-    for (let start = BigInt(fromBlock); start <= toBlock; start += CHUNK_SIZE) {
-      const end =
-        start + CHUNK_SIZE > BigInt(toBlock) ? BigInt(toBlock) : start + CHUNK_SIZE;
-      const logs = await getLogsWithRetry(() =>
-        client.getLogs({
+    {
+      const logs = await getLogsInRange(
+        (range) => getLogsWithRetry(() => client.getLogs(range)),
+        {
           address: slaAddresses as Address[],
           event: parseAbiItem(
             "event BreachDeclared(address indexed consumer, bytes32 indexed requestHash, uint256 amount)"
           ),
-          fromBlock: start,
-          toBlock: end,
-        })
+          fromBlock: BigInt(fromBlock),
+          toBlock: BigInt(toBlock),
+        },
       );
       for (const log of logs) {
         const args = (log as {
@@ -273,18 +266,17 @@ export async function getFleetAlerts(
 
   // 8. EntryPoint UserOperationRevertReason (filter by sender in fleet accounts)
   if (accountSet.size > 0) {
-    for (let start = BigInt(fromBlock); start <= toBlock; start += CHUNK_SIZE) {
-      const end =
-        start + CHUNK_SIZE > BigInt(toBlock) ? BigInt(toBlock) : start + CHUNK_SIZE;
-      const logs = await getLogsWithRetry(() =>
-        client.getLogs({
+    {
+      const logs = await getLogsInRange(
+        (range) => getLogsWithRetry(() => client.getLogs(range)),
+        {
           address: entryPoint,
           event: parseAbiItem(
             "event UserOperationRevertReason(bytes32 indexed userOpHash, address indexed sender, uint256 nonce, bytes revertReason)"
           ),
-          fromBlock: start,
-          toBlock: end,
-        })
+          fromBlock: BigInt(fromBlock),
+          toBlock: BigInt(toBlock),
+        },
       );
       for (const log of logs) {
         const args = (log as {

@@ -3,7 +3,7 @@
  */
 
 import { createPublicClient, parseAbiItem } from "viem";
-import { transportFromRpcUrl } from "@economicagents/viem-rpc";
+import { getLogsInRange, transportFromRpcUrl } from "@economicagents/viem-rpc";
 import { base, baseSepolia } from "viem/chains";
 import { getReputationSummary } from "@economicagents/sdk";
 import type { Address } from "viem";
@@ -91,13 +91,13 @@ export async function syncIndex(config: IndexConfig): Promise<{ added: number; u
       for (let start = scanStart; start <= scanToBlock; start += CHUNK_SIZE) {
         const end = start + CHUNK_SIZE > scanToBlock ? scanToBlock : start + CHUNK_SIZE;
         const [reg, uri] = await Promise.all([
-          client.getLogs({
+          getLogsInRange((range) => client.getLogs(range), {
             address: config.identityRegistryAddress,
             event: parseAbiItem("event Registered(uint256 indexed agentId, string agentURI, address indexed owner)"),
             fromBlock: start,
             toBlock: end,
           }),
-          client.getLogs({
+          getLogsInRange((range) => client.getLogs(range), {
             address: config.identityRegistryAddress,
             event: parseAbiItem("event URIUpdated(uint256 indexed agentId, string newURI, address indexed updatedBy)"),
             fromBlock: start,

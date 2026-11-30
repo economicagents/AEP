@@ -8,8 +8,7 @@
   "scripts": {
     "build": "tsc",
     "run": "node dist/run.js",
-    "benchmark": "pnpm run build && pnpm run run",
-    "test": "echo 'No tests'"
+    "benchmark": "pnpm run build && pnpm run run"
   },
   "dependencies": {
     "@economicagents/indexer": "workspace:*",

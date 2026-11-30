@@ -9,9 +9,9 @@
     "generate-profile-avatar": "tsx scripts/generate-profile-avatar.ts",
     "dev": "portless run --name aep-web next dev --hostname 127.0.0.1",
     "build": "tsx scripts/generate-docs-content.ts && next build",
-    "build:cf": "pnpm run build && npx opennextjs-cloudflare build",
+    "build:cf": "pnpm run build && node scripts/build-cf.mjs",
     "preview": "pnpm run build:cf && wrangler dev",
-    "deploy": "pnpm run build:cf && wrangler deploy",
+    "deploy": "pnpm run build:cf && wrangler deploy --keep-vars",
     "types": "wrangler types",
     "start": "next start",
     "lint": "eslint"
